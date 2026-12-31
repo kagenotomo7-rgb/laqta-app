@@ -1,0 +1,9 @@
+{
+  "appId": "com.laqta.app",
+  "appName": "Laqta",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0e1116"
+  }
+}

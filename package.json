@@ -1,0 +1,54 @@
+{
+  "name": "laqta-app",
+  "productName": "Laqta",
+  "version": "1.0.0",
+  "description": "Laqta — Quick capture app for tasks, ideas, links, and voice-to-text (PWA + Windows EXE + Android APK)",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64",
+    "prepare:web": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','styles.css','app.js','manifest.json','sw.js','icons']) fs.cpSync(f,p.join('www',f),{recursive:true});\""
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.laqta.app",
+    "productName": "Laqta",
+    "copyright": "Laqta App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "manifest.json",
+      "sw.js",
+      "icons/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "icon": "icons/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Laqta-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Laqta-Portable-${version}.exe"
+    }
+  }
+}

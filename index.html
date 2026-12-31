@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لَقْطَة — التقاط سريع للمهام والأفكار</title>
+  <meta name="description" content="تطبيق ويب سريع وبسيط لتسجيل المهام والأفكار والروابط وتحويل الصوت إلى نص باللغة العربية مع تذكيرات ومزامنة سحابية بين PC وأندرويد." />
+  <meta name="theme-color" content="#0e1116" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="./icons/icon-192.png" alt="شعار تطبيق لَقْطَة" />
+        </div>
+        <div class="brand-text">
+          <h1>لَقْطَة</h1>
+          <p>سجّل بسرعة، أكمل عملك، وعُد لاحقاً</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="installBtn" class="install-btn hidden" title="تثبيت التطبيق على جهازك">
+          <span>تثبيت</span>
+        </button>
+
+        <button id="syncPill" class="sync-pill" title="حالة المزامنة السحابية">
+          <span class="sync-dot"></span>
+          <span class="sync-label" id="syncLabel">محلي</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+
+        <button id="settingsBtn" class="icon-btn" title="الإعدادات والمزامنة" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Capture Box -->
+    <section class="capture-card" aria-label="إضافة سريعة">
+      <div class="capture-row">
+        <textarea id="captureInput" class="capture-input" rows="2"
+          placeholder="اكتب مهمة أو فكرة أو الصق رابطاً... ثم اضغط Enter"></textarea>
+
+        <button id="voiceBtn" type="button" class="mic-btn" title="تسجيل صوتي وتحويله إلى نص" aria-label="تسجيل صوتي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Active Recording Bar -->
+      <div id="voiceBar" class="voice-bar hidden">
+        <div class="voice-bar-left">
+          <span class="voice-dot"></span>
+          <span id="voiceBarText" class="voice-bar-text">جاري الاستماع... تكلّم الآن</span>
+        </div>
+        <div class="voice-bar-actions">
+          <button id="voiceCancelBtn" type="button" class="btn-secondary">إلغاء</button>
+          <button id="voiceStopSaveBtn" type="button" class="btn-primary">إيقاف وحفظ</button>
+        </div>
+      </div>
+
+      <!-- Reminder Popover -->
+      <div id="reminderPopover" class="reminder-popover hidden">
+        <div class="reminder-presets">
+          <button type="button" class="preset-btn" data-preset="15m">بعد 15 د</button>
+          <button type="button" class="preset-btn" data-preset="1h">بعد ساعة</button>
+          <button type="button" class="preset-btn" data-preset="tonight">اليوم 8:00 م</button>
+          <button type="button" class="preset-btn" data-preset="tomorrow">غداً 9:00 ص</button>
+        </div>
+        <div class="reminder-custom">
+          <input id="reminderCustomInput" type="datetime-local" aria-label="اختر تاريخ ووقت التذكير" />
+          <button type="button" id="reminderClearBtn" class="btn-danger-ghost">مسح</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="capture-toolbar">
+        <div class="toolbar-left">
+          <select id="tagSelect" class="chip-select" title="اختر القسم" aria-label="القسم"></select>
+
+          <button id="reminderToggleBtn" type="button" class="tool-btn" title="إضافة تذكير بوقت محدد">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="reminderBtnLabel">تذكير</span>
+          </button>
+
+          <span id="detectBadge" class="detect-badge hidden">🔗 رابط</span>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="kbd-hint"><kbd>Enter</kbd> للحفظ</span>
+          <button id="addBtn" type="button" class="btn-primary">حفظ</button>
+        </div>
+      </div>
+
+      <!-- Voice Fallback Notice -->
+      <div id="voiceNotice" class="notice-bar hidden">
+        <span id="voiceNoticeText">تحويل الصوت إلى نص يتطلب متصفح Chrome/Edge وصلاحية الميكروفون.</span>
+        <button id="voiceNoticeClose" type="button" class="btn-secondary">حسناً</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs & Search -->
+    <div class="controls-row">
+      <nav class="tabs" aria-label="التصنيفات">
+        <button data-tab="inbox" class="tab-btn active">
+          صندوق الوارد <span class="tab-count" id="count-inbox">0</span>
+        </button>
+        <button data-tab="reminders" class="tab-btn">
+          التذكيرات <span class="tab-count" id="count-reminders">0</span>
+        </button>
+        <button data-tab="link" class="tab-btn">
+          روابط <span class="tab-count" id="count-link">0</span>
+        </button>
+        <button data-tab="voice" class="tab-btn">
+          صوتية <span class="tab-count" id="count-voice">0</span>
+        </button>
+        <button data-tab="done" class="tab-btn">
+          المنجزة <span class="tab-count" id="count-done">0</span>
+        </button>
+      </nav>
+
+      <button id="searchToggle" class="icon-btn" title="بحث سريع" aria-label="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search Input -->
+    <div id="searchBar" class="search-bar hidden">
+      <input id="searchInput" type="text" placeholder="ابحث في المهام والأفكار والروابط..." aria-label="البحث" />
+      <button id="clearSearchBtn" type="button" class="btn-secondary">مسح</button>
+    </div>
+
+    <!-- Section / Tag Filter Strip -->
+    <div id="tagFilterRow" class="tag-filter-row hidden" aria-label="تصفية حسب القسم"></div>
+
+    <!-- Items List -->
+    <main id="itemsList" class="items-list"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <h3 id="emptyTitle">صندوق الوارد فارغ</h3>
+      <p id="emptyDesc">أي مهمة أو فكرة أو رابط يخطر ببالك، اكتبه أو سجّله صوتياً بالأعلى وأكمل عملك.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-links">
+        <button id="footerSyncBtn" class="footer-link">المزامنة السحابية</button>
+        <button id="footerInstallBtn" class="footer-link">طريقة التثبيت</button>
+        <button id="clearDoneBtn" class="footer-link">مسح المنجزة</button>
+      </div>
+      <span>اضغط <kbd>/</kbd> أو <kbd>Ctrl+K</kbd> للكتابة الفورية</span>
+    </footer>
+  </div>
+
+  <!-- Settings / Cloud Sync / Install Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">الإعدادات والمزامنة</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-mtab="sync">المزامنة السحابية</button>
+        <button class="modal-tab" data-mtab="prefs">الصوت والأقسام</button>
+        <button class="modal-tab" data-mtab="install">التثبيت والنسخ الاحتياطي</button>
+      </div>
+
+      <!-- Tab: Cloud Sync -->
+      <div class="modal-body" id="mtab-sync">
+        <div class="switch-row">
+          <span>تفعيل المزامنة السحابية (PC ↔ Android)</span>
+          <input id="syncEnabled" type="checkbox" />
+        </div>
+
+        <div class="field">
+          <label for="supabaseUrl">رابط مشروع Supabase (Project URL)</label>
+          <input id="supabaseUrl" type="url" dir="ltr" placeholder="https://xxxx.supabase.co" />
+        </div>
+
+        <div class="field">
+          <label for="supabaseKey">المفتاح العام (Anon Public Key)</label>
+          <input id="supabaseKey" type="password" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+        </div>
+
+        <div class="field">
+          <label for="syncRoom">رمز المزامنة الخاص بك (Sync Code)</label>
+          <input id="syncRoom" type="text" dir="ltr" placeholder="مثال: ahmed-laqta-2026" />
+          <span class="hint">استخدم نفس الرمز على الـ PC وعلى أندرويد لترى نفس المهام فوراً.</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="saveSyncBtn" type="button" class="btn-primary">حفظ ومزامنة الآن</button>
+          <button id="copySqlBtn" type="button" class="btn-secondary">نسخ كود SQL لإنشاء الجدول</button>
+        </div>
+
+        <div class="guide-card">
+          <strong>إعداد مجاني في دقيقتين (Supabase):</strong><br/>
+          1. أنشئ مشروعاً مجانياً على <strong>supabase.com</strong>.<br/>
+          2. افتح <strong>SQL Editor</strong> والصق الكود التالي ثم اضغط <strong>Run</strong>:
+          <pre id="sqlSnippet" class="sql-box" style="margin-top:8px;">create table if not exists public.laqta_items (
+  room_id text not null,
+  item_id text not null,
+  payload jsonb not null,
+  updated_at bigint not null,
+  primary key (room_id, item_id)
+);
+alter table public.laqta_items enable row level security;
+create policy "laqta_access" on public.laqta_items
+  for all using (true) with check (true);</pre>
+          3. انسخ <strong>Project URL</strong> و <strong>anon public key</strong> من Settings → API وضعهما بالأعلى.
+        </div>
+      </div>
+
+      <!-- Tab: Voice & Custom Sections -->
+      <div class="modal-body hidden" id="mtab-prefs">
+        <div class="field">
+          <label for="voiceLangSelect">لغة تحويل الصوت إلى نص</label>
+          <select id="voiceLangSelect">
+            <option value="ar-MA">العربية (المغرب)</option>
+            <option value="ar-SA">العربية (الفصحى / السعودية)</option>
+            <option value="ar-EG">العربية (مصر)</option>
+            <option value="fr-FR">Français</option>
+            <option value="en-US">English</option>
+          </select>
+        </div>
+
+        <div class="switch-row">
+          <span>حفظ التسجيل الصوتي تلقائياً عند التوقف</span>
+          <input id="autoSaveVoiceToggle" type="checkbox" />
+        </div>
+
+        <div class="switch-row">
+          <span>إشعارات المتصفح للتذكيرات</span>
+          <button id="enableNotifBtn" type="button" class="btn-secondary">تفعيل الإشعارات</button>
+        </div>
+
+        <div class="field">
+          <label>الأقسام الخاصة بك</label>
+          <div id="tagsManager" class="tags-manager"></div>
+          <div class="inline-add" style="margin-top:6px;">
+            <input id="newTagInput" type="text" placeholder="أضف قسماً جديداً (مثل: دراسة، مشروع...)" />
+            <button id="addTagBtn" type="button" class="btn-primary">إضافة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Install & Backup -->
+      <div class="modal-body hidden" id="mtab-install">
+        <div class="guide-card">
+          <strong>تثبيت على أندرويد (كتطبيق حقيقي):</strong><br/>
+          افتح رابط التطبيق في <strong>Chrome</strong> ← اضغط القائمة (⋮) ← اختر <strong>«تثبيت التطبيق» (Install app)</strong>. بعدها يمكنك حتى مشاركة أي رابط من المتصفح أو يوتيوب مباشرة إلى «لَقْطَة»!
+        </div>
+
+        <div class="guide-card">
+          <strong>تثبيت على الـ PC (ويندوز):</strong><br/>
+          افتح رابط التطبيق في <strong>Chrome</strong> أو <strong>Edge</strong> ← اضغط أيقونة التثبيت في شريط العنوان بالأعلى، ليظهر كتطبيق مستقل على سطح المكتب وشريط المهام.
+        </div>
+
+        <div class="field">
+          <label>النسخ الاحتياطي اليدوي (JSON)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="exportBtn" type="button" class="btn-secondary">تصدير نسخة احتياطية</button>
+            <label class="btn-secondary" style="cursor:pointer;">
+              <span>استيراد ملف</span>
+              <input id="importInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastMsg">تم الحفظ</span>
+    <button id="toastUndo" type="button" class="toast-undo hidden">تراجع</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
